@@ -1,270 +1,436 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ALEX SENSI AI – Free Fire Sensitivity Generator</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#07090f;--line:#1d2750;--c:#00f0ff;--p:#ff2bd6;--t:#e6edf7;--m:#8a97b3}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg) radial-gradient(circle at 0 0,#00f0ff22,transparent 45%);color:var(--t);font:500 17px/1.45 Rajdhani,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:28px 14px 110px}
-header{text-align:center;margin-bottom:22px}
-h1,h2{font-family:Orbitron,sans-serif;margin:0}
-h1{font-size:clamp(28px,9vw,50px);background:linear-gradient(90deg,#00f0ff,#a67cff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{color:var(--m);font-size:19px;margin:10px 0 14px}
-.pill{display:inline-block;border:1px solid #2bff9a;color:#2bff9a;border-radius:20px;padding:4px 16px;font-size:15px}
-section{background:linear-gradient(160deg,#141a38,#0d1226);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:16px}
-h2{font-size:17px;color:var(--c);margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
-label,.lb{display:block;font-size:15px;color:var(--m);margin:14px 0 6px}
-input,textarea{width:100%;background:#050812;color:var(--t);border:1px solid var(--line);border-radius:14px;padding:15px;font:inherit}
-input[type=file].sr{position:absolute;opacity:0;width:1px;height:1px}
-input:focus,textarea:focus,button:focus-visible,.drop:focus-within{outline:2px solid var(--c);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip,.btn{display:inline-block;background:#0a0f1f;color:var(--t);border:1px solid var(--line);border-radius:12px;padding:10px 15px;font:inherit;cursor:pointer;text-align:center}
-.chip[aria-pressed=true]{border-color:var(--c);color:var(--c);background:#00f0ff14}
-.btn{font-family:Orbitron,sans-serif;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
-.btn.main{background:linear-gradient(90deg,#00f0ff,#a67cff,#ff2bd6);color:#04141a;border:0;font-size:15px;padding:18px 10px;border-radius:18px;font-weight:800}
-.btn.alt{border-color:var(--p);color:var(--p)}
-.btn:disabled,input:disabled,textarea:disabled{opacity:.45;cursor:not-allowed}
-.drop{border:2px dashed #2a3866;border-radius:18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:22px;position:relative}
-.drop.on{border-color:var(--c);background:#00f0ff10}
-.drop b{font-size:20px}.drop span{color:var(--m)}
-.pv{width:100%;border-radius:14px;margin-top:12px;border:1px solid var(--line)}
-.ana{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#050812;font-size:15px}
-.ana h3{margin:0 0 6px;font:800 13px Orbitron,sans-serif;color:var(--c)}
-.ana div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.two{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-bottom:16px}
-.note{color:var(--m);font-size:14px;margin:8px 0 0}
-.ok{color:#5dffb0}.err{color:#ff6b8a}
-progress{width:100%;height:8px;margin-top:10px}
-.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
-.val{border:1px solid var(--line);border-radius:14px;padding:12px;background:#050812}
-.val b{font:800 30px Orbitron,sans-serif;color:var(--c)}
-.bar{height:6px;background:var(--line);border-radius:4px;margin:6px 0 8px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--p));border-radius:4px}
-.val ul{margin:0;padding-left:18px;color:var(--m);font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
-.fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;border:2px solid var(--c);background:#07090f;box-shadow:0 0 20px #00f0ff55;display:grid;place-items:center;cursor:pointer;z-index:20;padding:0}
-.panel{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom));width:min(380px,calc(100vw - 28px));max-height:calc(100vh - 120px);overflow:auto;background:#0d1226;border:1px solid #00f0ff77;border-radius:20px;padding:14px;z-index:20;box-shadow:0 10px 40px #000a}
-.ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.ph div{flex:1;display:flex;flex-direction:column}.ph b{font:800 14px Orbitron,sans-serif;color:var(--c)}
-.x{background:none;border:1px solid var(--line);color:var(--t);border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer}
-#log{height:200px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:#050812;border:1px solid var(--line);border-radius:12px}
-.msg{max-width:88%;padding:9px 12px;border-radius:12px;white-space:pre-wrap}
-.msg.u{align-self:flex-end;background:#00f0ff22;border:1px solid var(--c)}
-.msg.a{align-self:flex-start;background:#ff2bd614;border:1px solid var(--p)}
-.msg.s{align-self:center;color:var(--m);font-size:14px;text-align:center}
-.foot{text-align:center;color:var(--m);font-size:15px;margin-top:22px}
-.hidden{display:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><main>
-<header><h1>ALEX SENSI AI</h1><p>Personalized Free Fire sensitivity for your device and playstyle</p><span class="pill">100% FREE</span></header>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ALEX SENSI AI — PRO MAX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand-bar">
+      <h1>ALEX SENSI AI</h1>
+      <span class="pro-badge">PRO MAX • HYBRID ENGINE</span>
+    </div>
+    <nav aria-label="Primary Navigation">
+      <button type="button" data-page="gen" class="on">Generator</button>
+      <button type="button" data-page="weapon">Weapons</button>
+      <button type="button" data-page="cal">Calibration</button>
+      <button type="button" data-page="device">Device Lab</button>
+      <button type="button" data-page="hud">HUD &amp; Video</button>
+      <button type="button" data-page="saved">Profiles</button>
+      <button type="button" data-page="admin">Architecture</button>
+    </nav>
+  </header>
 
-<section><h2>A · Phone information</h2>
-<span class="lb" style="margin-top:0">Phone type</span><div class="chips" data-k="platform"><button class="chip" aria-pressed="true">Android</button><button class="chip" aria-pressed="false">iPhone</button></div>
-<label for="brand">Phone brand</label><input id="brand" placeholder="e.g. Samsung">
-<label for="model">Phone model</label><input id="model" placeholder="e.g. Galaxy A54">
-<label for="ram">RAM (GB)</label><input id="ram" inputmode="decimal" placeholder="e.g. 6">
-<label for="storage">ROM / Storage (GB)</label><input id="storage" inputmode="numeric" placeholder="e.g. 128">
-<label for="cpu">Processor</label><input id="cpu" placeholder="e.g. Snapdragon 680">
-<span class="lb">FPS</span><div class="chips" data-k="fps"><button class="chip" aria-pressed="false">30</button><button class="chip" aria-pressed="true">60</button><button class="chip" aria-pressed="false">90</button><button class="chip" aria-pressed="false">120</button></div>
-<label for="dpi">DPI (optional)</label><input id="dpi" inputmode="numeric" placeholder="e.g. 420">
-<label for="android" id="osl">Android version (optional)</label><input id="android" placeholder="e.g. 13">
-<p class="note">Processor and OS version are shown in your result but do not change the numbers, because this version has no verified chip database.</p></section>
+  <main>
+    <!-- PAGE 1: HYBRID SENSITIVITY GENERATOR -->
+    <div id="gen">
+      <section class="panel">
+        <h2>1. Device Hardware Profile</h2>
+        <div class="grid">
+          <label>Platform OS
+            <select id="os">
+              <option value="Android">Android</option>
+              <option value="Apple iPhone">Apple iPhone (iOS)</option>
+            </select>
+          </label>
+          <label>Phone Brand
+            <select id="brand"></select>
+          </label>
+          <label>Database Model Preset
+            <select id="model-select"></select>
+          </label>
+          <label>Exact Model (Editable)
+            <input id="model" placeholder="e.g., Redmi Note 12 / Manual">
+          </label>
+          <label>RAM (GB)
+            <input id="ram" type="number" value="4" min="1" max="24">
+          </label>
+          <label>FPS Target
+            <select id="fps">
+              <option value="30">30 FPS</option>
+              <option value="45">45 FPS</option>
+              <option value="60" selected>60 FPS</option>
+              <option value="90">90 FPS</option>
+              <option value="120">120 FPS</option>
+            </select>
+          </label>
+          <label>Screen Size (Inches)
+            <input id="size" type="number" value="6.67" step="0.01" min="4.0" max="8.5">
+          </label>
+          <label>Fire Button Size (%)
+            <input id="fire" type="number" value="42" min="10" max="100">
+          </label>
+        </div>
+      </section>
 
-<section><h2>B · HUD configuration</h2>
-<div class="drop" id="hudDrop"><b>Drop your HUD screenshot here</b><span>PNG, JPG or JPEG · max 10 MB · Gallery or File Manager</span><label class="btn" for="hud" style="margin:0">Choose file</label><input id="hud" class="sr" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"></div>
-<canvas id="hudp" class="pv hidden"></canvas><div id="hudA" class="ana hidden"></div>
-<p class="note" id="hudS">No screenshot added. Everything runs in your browser.</p>
-<label for="fire">Fire button size (current %, 10-100)</label><input id="fire" inputmode="numeric" placeholder="e.g. 50">
-<span class="lb">Aim precision</span><div class="chips" data-k="prec"><button class="chip" aria-pressed="false">Low</button><button class="chip" aria-pressed="true">Medium</button><button class="chip" aria-pressed="false">High</button></div></section>
+      <section class="panel">
+        <h2>2. Pro Player Control Panel &amp; Hybrid Mode</h2>
+        <div class="grid">
+          <label>Generation Mode
+            <select id="mode">
+              <option value="Movement + Accuracy">A. Movement + Accuracy</option>
+              <option value="Accuracy">B. Accuracy</option>
+              <option value="Ultra Movement">C. Ultra Movement</option>
+              <option value="Custom Preference">D. Custom Preference</option>
+            </select>
+          </label>
+          <label>Finger Claw Setup
+            <select id="fingers">
+              <option value="2">2 Finger (Thumb)</option>
+              <option value="3" selected>3 Finger Claw</option>
+              <option value="4">4 Finger Claw</option>
+              <option value="5">5 Finger Claw</option>
+              <option value="6">6 Finger Claw</option>
+            </select>
+          </label>
+          <label>Primary Drag Hand
+            <select id="hand">
+              <option value="Right" selected>Right Hand</option>
+              <option value="Left">Left Hand</option>
+            </select>
+          </label>
+          <label>Aim Precision Target
+            <select id="precision">
+              <option value="Low">Low (Loose / Fast Flick)</option>
+              <option value="Medium">Medium (Balanced)</option>
+              <option value="High" selected>High (Tight Head Control)</option>
+            </select>
+          </label>
+          <label>Gameplay Style
+            <select id="style">
+              <option value="Balanced" selected>Balanced</option>
+              <option value="Rush">Rush</option>
+              <option value="Defensive">Defensive</option>
+              <option value="Sniper">Sniper</option>
+              <option value="Long Range">Long Range</option>
+              <option value="Custom">Custom</option>
+            </select>
+          </label>
+          <label>Engagement Range
+            <select id="range">
+              <option value="All" selected>All Ranges</option>
+              <option value="Short">Short Range</option>
+              <option value="Mid">Mid Range</option>
+              <option value="Long">Long Range</option>
+            </select>
+          </label>
+          <label>Weapon Focus
+            <select id="gen-weapon">
+              <option value="All Weapons" selected>All Weapons</option>
+              <option value="Desert Eagle">Desert Eagle</option>
+              <option value="M1887">M1887</option>
+              <option value="M1014">M1014</option>
+              <option value="Woodpecker">Woodpecker</option>
+              <option value="AC80">AC80</option>
+              <option value="AWM">AWM</option>
+              <option value="SKS">SKS</option>
+              <option value="SVD">SVD</option>
+              <option value="SCAR">SCAR</option>
+              <option value="MP40">MP40</option>
+              <option value="UMP">UMP</option>
+              <option value="AK">AK</option>
+            </select>
+          </label>
+          <label>Current Aim Problem
+            <select id="issue">
+              <option value="None" selected>None (Clean Start)</option>
+              <option value="Aim above head">Aim above head</option>
+              <option value="Aim below head">Aim below head</option>
+              <option value="Aim going left">Aim going left</option>
+              <option value="Aim going right">Aim going right</option>
+              <option value="Drag too fast">Drag too fast</option>
+              <option value="Drag too slow">Drag too slow</option>
+              <option value="Unstable tracking">Unstable tracking</option>
+              <option value="Moving enemy tracking">Moving enemy tracking</option>
+              <option value="Scope sensitivity too high">Scope sensitivity too high</option>
+              <option value="Scope sensitivity too low">Scope sensitivity too low</option>
+              <option value="Body shots">Body shots</option>
+              <option value="Difficulty with long-range aim">Difficulty with long-range aim</option>
+              <option value="Custom problem">Custom problem</option>
+            </select>
+          </label>
+        </div>
 
-<section><h2>B2 · Gameplay video (optional)</h2>
-<div class="drop" id="vidDrop"><b>Drop an MP4 gameplay clip here</b><span>MP4 only · max 200 MB · up to 5 minutes</span><label class="btn" for="vid" style="margin:0">Choose file</label><input id="vid" class="sr" type="file" accept=".mp4,video/mp4"></div>
-<progress id="vp" class="hidden" max="100" value="0"></progress>
-<canvas id="vthumb" class="pv hidden" width="320" height="180"></canvas>
-<p class="note" id="vidS">No video added.</p>
-<p class="note">ALEX samples 24 frames in your browser and measures how much the picture changes between them. Files stay on your device. MP3 or other audio is not analyzed. Frame changes show movement, not hit accuracy.</p></section>
+        <div id="custom-mode-box" hidden>
+          <label>Custom Speed Offset (-30 to +30)
+            <input id="custom-bias" type="number" value="0" min="-30" max="30">
+          </label>
+        </div>
 
-<section><h2>C · Finger setup</h2><div class="chips" data-k="fingers"><button class="chip" aria-pressed="false">2</button><button class="chip" aria-pressed="false">3</button><button class="chip" aria-pressed="true">4</button><button class="chip" aria-pressed="false">5</button><button class="chip" aria-pressed="false">6</button></div></section>
-<section><h2>D · Gameplay range</h2><div class="chips" data-k="range"><button class="chip" aria-pressed="false">Short</button><button class="chip" aria-pressed="false">Mid</button><button class="chip" aria-pressed="false">Long</button><button class="chip" aria-pressed="true">All</button></div></section>
-<section><h2>E · Gameplay problems</h2><div class="chips" data-k="problems" data-multi><button class="chip" aria-pressed="false">Aim goes above</button><button class="chip" aria-pressed="false">Aim goes below</button><button class="chip" aria-pressed="false">Body hits</button><button class="chip" aria-pressed="false">Side misses</button><button class="chip" aria-pressed="false">Drag too slow</button><button class="chip" aria-pressed="false">Drag too fast</button><button class="chip" aria-pressed="false">Tracking</button><button class="chip" aria-pressed="false">Scope control</button><button class="chip" aria-pressed="false">FPS issues</button></div>
-<label for="custom">Other problem (optional)</label><textarea id="custom" rows="2" placeholder="Saved with your result and sent to ALEX Chat once chat is on. It does not change the numbers."></textarea></section>
-<section><h2>F · Weapon selection</h2><div class="chips" data-k="weapons" data-multi><button class="chip" aria-pressed="false">Deagle</button><button class="chip" aria-pressed="false">M1887</button><button class="chip" aria-pressed="false">M1014</button><button class="chip" aria-pressed="false">Woodpecker</button><button class="chip" aria-pressed="false">AC80</button><button class="chip" aria-pressed="false">AWM</button><button class="chip" aria-pressed="true">All</button></div></section>
-<section><h2>G · Playstyle</h2><div class="chips" data-k="mode"><button class="chip" aria-pressed="true">Balanced</button><button class="chip" aria-pressed="false">Movement+Accuracy</button><button class="chip" aria-pressed="false">Accuracy</button><button class="chip" aria-pressed="false">Movement</button></div></section>
+        <details>
+          <summary class="muted small" style="cursor:pointer;margin-top:6px;">Optional: Blend With Your Current Sensitivity (0–200)</summary>
+          <div class="grid" style="margin-top:8px;">
+            <label>Current General<input id="cur-0" type="number" min="0" max="200" placeholder="0"></label>
+            <label>Current Red Dot<input id="cur-1" type="number" min="0" max="200" placeholder="0"></label>
+            <label>Current 2X<input id="cur-2" type="number" min="0" max="200" placeholder="0"></label>
+            <label>Current 4X<input id="cur-3" type="number" min="0" max="200" placeholder="0"></label>
+            <label>Current Sniper/8X<input id="cur-4" type="number" min="0" max="200" placeholder="0"></label>
+            <label>Current Free Look<input id="cur-5" type="number" min="0" max="200" placeholder="0"></label>
+          </div>
+        </details>
+      </section>
 
-<div class="two"><button class="btn main" id="gen">Generate sensi</button><button class="btn" id="resetForm">Reset form</button></div>
+      <button type="button" class="go" id="go">Generate PRO MAX Sensitivity</button>
 
-<section id="res" class="hidden"><h2>Your sensitivity</h2>
-<p id="meta" class="note"></p><div class="vals" id="vals"></div>
-<div class="row"><button class="btn" id="copy">Copy</button><button class="btn" id="dl">Download</button><button class="btn" id="save">Save</button><button class="btn" id="again">Generate again</button><button class="btn" id="cmp">Compare</button><button class="btn alt" id="reset">Reset</button></div>
-<p class="note" id="msg" role="status"></p><div id="cmpBox"></div>
-<h2 style="margin-top:20px">Calibrate</h2><p class="note">Test in training, then tell ALEX what you felt. The values update and stay adjusted until you reset.</p>
-<div class="chips" id="fb"><button class="chip" data-f="high">Aim too high</button><button class="chip" data-f="low">Aim too low</button><button class="chip" data-f="body">Body hits</button><button class="chip" data-f="fast">Drag too fast</button><button class="chip" data-f="slow">Drag too slow</button><button class="chip" data-f="scope">Scope unstable</button><button class="chip" data-f="track">Tracking problems</button></div></section>
+      <!-- OUTPUT & CALIBRATION SLIDERS -->
+      <section class="panel" id="out" hidden>
+        <h2>3. PRO MAX 6-Axis Sensitivity Output (0–200)</h2>
+        <div id="sliders" class="slider-grid"></div>
 
-<p class="foot">ALEX SENSI AI · Free tool, not affiliated with Garena Free Fire</p>
-</main>
+        <ul id="gen-breakdown" class="muted small"></ul>
 
-<button class="fab" id="ctog" aria-expanded="false" aria-controls="cbody" aria-label="Open ALEX Gaming Assistant"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="#07090f" stroke="#00f0ff" stroke-width="2.5"/><polygon points="24,9 38,17 38,31 24,39 10,31 10,17" fill="none" stroke="#ff2bd6" stroke-width="1" opacity=".7"/><path d="M15 33 L24 14 L33 33 M18.5 27 H29.5" fill="none" stroke="#00f0ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="panel hidden" id="cbody" role="dialog" aria-label="ALEX Gaming Assistant">
-<div class="ph"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="#07090f" stroke="#00f0ff" stroke-width="2.5"/><path d="M15 33 L24 14 L33 33 M18.5 27 H29.5" fill="none" stroke="#00f0ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>ALEX Gaming Assistant</b><small id="cs" class="err">Off</small></div><button class="x" id="cmin" aria-label="Close assistant">✕</button></div>
-<div id="log"><div class="msg s">ALEX Chat is switched off for now. The sensitivity generator works without it.</div></div>
-<div class="row"><textarea id="ci" rows="2" placeholder="Chat is off" disabled style="flex:1 1 180px"></textarea><button class="btn" id="send" disabled>Send</button></div>
-<div class="row"><button class="btn" id="cclear">Clear chat</button><button class="btn" id="ccopy" disabled>Copy reply</button></div></div>
-<script>
-(()=>{
-'use strict';
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-// ---- CONFIG: turn chat on later by setting CHAT_ENABLED=true and pointing CHAT_ENDPOINT at your backend ----
-const CHAT_ENABLED=false,CHAT_ENDPOINT='/api/chat';
-const KEYS=[['general','General'],['red','Red Dot'],['s2','2x Scope'],['s4','4x Scope'],['sniper','Sniper / 8x'],['free','Free Look']];
-const BASE={general:110,red:100,s2:92,s4:82,sniper:72,free:95};
-const st={fps:'60',mode:'Balanced',fingers:'4',platform:'Android',prec:'Medium',range:'All',weapons:new Set(['All']),problems:new Set(),motion:null,hud:null,calib:{},cur:null};
-const msg=t=>{$('#msg').textContent=t};
+        <label>Profile Name
+          <input id="pname" placeholder="e.g., Redmi Note 12 Pro Rush">
+        </label>
+        <div class="btn-row">
+          <button type="button" id="save" class="btn-accent">Save Profile</button>
+          <button type="button" id="copy">Copy All</button>
+          <button type="button" id="reset">Reset to Recommended</button>
+        </div>
+        <p id="msg" role="status" class="cyan-text small"></p>
 
-// ---- chip groups ----
-$$('.chips[data-k]').forEach(g=>g.addEventListener('click',e=>{
- const b=e.target.closest('.chip');if(!b)return;const k=g.dataset.k,v=b.textContent;
- if(g.hasAttribute('data-multi')){
-  const s=st[k];
-  if(k==='weapons'){if(v==='All'){s.clear();s.add('All')}else{s.delete('All');s.has(v)?s.delete(v):s.add(v);if(!s.size)s.add('All')}}
-  else s.has(v)?s.delete(v):s.add(v);
-  [...g.children].forEach(c=>c.setAttribute('aria-pressed',s.has(c.textContent)));
- }else{st[k]=v;[...g.children].forEach(c=>c.setAttribute('aria-pressed',c===b))}
-}));
+        <hr style="border:0;border-top:1px solid #222b42;margin:14px 0;">
+        <h3>AI Fine-Tune Helper</h3>
+        <label>Describe what feels off in-game
+          <input id="need" placeholder="e.g., My drag feels slow in close fights or flies above head">
+        </label>
+        <div class="btn-row">
+          <button type="button" id="aiadjust">Ask AI to Tune</button>
+          <button type="button" id="aiapply" class="btn-accent" hidden>Apply Suggested Values</button>
+        </div>
+        <p id="aiout" role="status" class="small"></p>
+      </section>
+    </div>
 
-// ---- HUD upload: validate, preview, and measure real pixel statistics ----
-$('#hud').addEventListener('change',e=>{
- const f=e.target.files[0],S=$('#hudS'),cv=$('#hudp'),A=$('#hudA');st.hud=null;cv.classList.add('hidden');A.classList.add('hidden');
- if(!f){S.textContent='No screenshot added. Everything runs in your browser.';return}
- if(!/^image\/(png|jpeg)$/.test(f.type)||!/\.(png|jpe?g)$/i.test(f.name)){S.innerHTML='<span class="err">Use a PNG, JPG or JPEG file.</span>';e.target.value='';return}
- if(f.size>10*2**20){S.innerHTML='<span class="err">File is over 10 MB. Use a smaller screenshot.</span>';e.target.value='';return}
- const img=new Image(),u=URL.createObjectURL(f);
- img.onload=()=>{
-  const w=360,h=Math.max(1,Math.round(img.height*w/img.width));cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,w,h);URL.revokeObjectURL(u);
-  const d=x.getImageData(0,0,w,h).data,L=new Float32Array(w*h);let sum=0;
-  for(let i=0;i<w*h;i++){L[i]=(.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2])/255;sum+=L[i]}
-  const mean=sum/(w*h);let v=0;for(let i=0;i<w*h;i++)v+=(L[i]-mean)**2;const sd=Math.sqrt(v/(w*h));
-  const z=Array(6).fill(0),n=Array(6).fill(0);
-  for(let y=1;y<h-1;y++)for(let c=1;c<w-1;c++){const i=y*w+c,zi=(y<h/2?0:3)+Math.min(2,Math.floor(c*3/w));n[zi]++;if(Math.abs(L[i+1]-L[i-1])+Math.abs(L[i+w]-L[i-w])>.25)z[zi]++}
-  const dens=z.map((q,i)=>q/n[i]),mx=Math.max(...dens)||1,nm=['top-left','top-middle','top-right','bottom-left','bottom-middle','bottom-right'];
-  dens.forEach((q,i)=>{x.fillStyle='rgba(0,240,255,'+(q/mx*.35).toFixed(2)+')';x.fillRect((i%3)*w/3,i<3?0:h/2,w/3,h/2)});
-  x.strokeStyle='#00f0ff66';for(let i=1;i<3;i++){x.beginPath();x.moveTo(i*w/3,0);x.lineTo(i*w/3,h);x.stroke()}x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();
-  cv.classList.remove('hidden');st.hud={w:img.width,h:img.height};
-  const land=img.width>=img.height;
-  A.innerHTML='<h3>MEASURED FROM YOUR SCREENSHOT</h3><div><span>Resolution</span><b>'+img.width+'×'+img.height+'</b></div><div><span>Orientation</span><b class="'+(land?'ok':'err')+'">'+(land?'Landscape':'Portrait (HUD shots are usually landscape)')+'</b></div><div><span>Brightness</span><b>'+Math.round(mean*100)+'%</b></div><div><span>Contrast</span><b>'+Math.round(sd*100)+'%</b></div>'+nm.map((a,i)=>'<div><span>Detail in '+a+'</span><b>'+Math.round(dens[i]*100)+'%</b></div>').join('')+'<div><span>Busiest zone</span><b>'+nm[dens.indexOf(mx)]+'</b></div><p class="note">Cyan tint on the preview marks zones with more edges. ALEX does not identify individual buttons yet, and these measurements are not used in the sensitivity numbers.</p>';
-  A.classList.remove('hidden');S.innerHTML='<span class="ok">Screenshot analyzed in your browser.</span>';
- };
- img.onerror=()=>{S.innerHTML='<span class="err">This image could not be read. Try another file.</span>';URL.revokeObjectURL(u)};
- img.src=u;
-});
+    <!-- PAGE 2: WEAPON OPTIMIZATION -->
+    <div id="weapon" hidden>
+      <section class="panel">
+        <h2>Weapon Sensitivity Optimization</h2>
+        <p class="muted small">Weapon profiles apply realistic starting adjustments to your base profile. Sensitivity tuning supports cleaner drag control and does not guarantee automatic headshots.</p>
+        <div class="grid">
+          <label>Base Profile
+            <select id="wbase" class="pick"></select>
+          </label>
+          <label>Target Weapon
+            <select id="wname">
+              <option value="All Weapons">All Weapons</option>
+              <option value="Desert Eagle">Desert Eagle</option>
+              <option value="M1887">M1887</option>
+              <option value="M1014">M1014</option>
+              <option value="Woodpecker">Woodpecker</option>
+              <option value="AC80">AC80</option>
+              <option value="AWM">AWM</option>
+              <option value="SKS">SKS</option>
+              <option value="SVD">SVD</option>
+              <option value="SCAR">SCAR</option>
+              <option value="MP40">MP40</option>
+              <option value="UMP">UMP</option>
+              <option value="AK">AK</option>
+            </select>
+          </label>
+          <label>Compare Against Weapon
+            <select id="wcompare">
+              <option value="Desert Eagle" selected>Desert Eagle</option>
+              <option value="M1887">M1887</option>
+              <option value="M1014">M1014</option>
+              <option value="Woodpecker">Woodpecker</option>
+              <option value="AC80">AC80</option>
+              <option value="AWM">AWM</option>
+              <option value="SKS">SKS</option>
+              <option value="SVD">SVD</option>
+              <option value="SCAR">SCAR</option>
+              <option value="MP40">MP40</option>
+              <option value="UMP">UMP</option>
+              <option value="AK">AK</option>
+            </select>
+          </label>
+        </div>
+        <p id="wtag" class="tip-box small"></p>
+        <div id="wout"></div>
+        <div class="btn-row">
+          <button type="button" id="wsave" class="btn-accent">Save as New Weapon Profile</button>
+        </div>
+        <h3>Side-by-Side Weapon Comparison</h3>
+        <div id="wcmpout"></div>
+      </section>
+    </div>
 
-// ---- Video: validate, sample frames, measure frame-difference motion ----
-$('#vid').addEventListener('change',async e=>{
- const f=e.target.files[0],S=$('#vidS'),P=$('#vp');st.motion=null;P.classList.add('hidden');if(!f){S.textContent='No video added.';return}
- const bad=t=>{S.innerHTML='<span class="err">'+t+'</span>';e.target.value=''};
- if(f.type!=='video/mp4'||!/\.mp4$/i.test(f.name))return bad('Use an MP4 file.');
- if(f.size>200*2**20)return bad('File is over 200 MB. Trim or compress it.');
- const v=document.createElement('video'),u=URL.createObjectURL(f);v.muted=true;v.preload='auto';v.src=u;
- const done=()=>URL.revokeObjectURL(u);
- try{
-  await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error('x'))});
-  if(!isFinite(v.duration)||v.duration>300){done();return bad('Video is longer than 5 minutes or its length is unreadable.')}
-  const N=24,cv=document.createElement('canvas');cv.width=64;cv.height=36;const x=cv.getContext('2d',{willReadFrequently:true});
-  let prev=null;const d=[];P.classList.remove('hidden');
-  for(let i=0;i<N;i++){
-   const t=v.duration*(i+.5)/N;v.currentTime=t;
-   await new Promise((ok,no)=>{v.onseeked=ok;setTimeout(()=>no(new Error('seek')),8000)});
-   x.drawImage(v,0,0,64,36);const px=x.getImageData(0,0,64,36).data,g=new Float32Array(2304);
-   for(let j=0;j<2304;j++)g[j]=(px[j*4]+px[j*4+1]+px[j*4+2])/765;
-   if(prev){let s=0;for(let j=0;j<2304;j++)s+=Math.abs(g[j]-prev[j]);d.push(s/2304)}
-   if(i===N>>1){const T=$('#vthumb');T.getContext('2d').drawImage(v,0,0,320,180);T.classList.remove('hidden')}prev=g;P.value=(i+1)*100/N;
-  }
-  done();P.classList.add('hidden');
-  const mean=d.reduce((a,b)=>a+b,0)/d.length,sd=Math.sqrt(d.reduce((a,b)=>a+(b-mean)**2,0)/d.length);
-  st.motion={mean,cv:mean?sd/mean:0,dur:v.duration};
-  S.innerHTML='<span class="ok">Measured from '+N+' sampled frames over '+Math.round(v.duration)+'s:</span> average frame change '+(mean*100).toFixed(1)+'%, variation '+(st.motion.cv*100).toFixed(0)+'%. This shows how much the picture moved, not your accuracy.';
- }catch(err){done();P.classList.add('hidden');bad('This video could not be read in your browser. Try re-exporting it as H.264 MP4.')}
-});
+    <!-- PAGE 3: AIM PROBLEM ANALYZER & CALIBRATION LAB -->
+    <div id="cal" hidden>
+      <section class="panel">
+        <h2>Aim Problem Analyzer &amp; Calibration Lab</h2>
+        <div class="grid">
+          <label>Select Profile to Calibrate
+            <select id="cbase" class="pick"></select>
+          </label>
+          <label>Diagnosed Aim Issue
+            <select id="cissue">
+              <option value="Aim above head">Aim above head</option>
+              <option value="Aim below head">Aim below head</option>
+              <option value="Aim going left">Aim going left</option>
+              <option value="Aim going right">Aim going right</option>
+              <option value="Drag too fast">Drag too fast</option>
+              <option value="Drag too slow">Drag too slow</option>
+              <option value="Unstable tracking">Unstable tracking</option>
+              <option value="Moving enemy tracking">Moving enemy tracking</option>
+              <option value="Scope sensitivity too high">Scope sensitivity too high</option>
+              <option value="Scope sensitivity too low">Scope sensitivity too low</option>
+              <option value="Body shots">Body shots</option>
+              <option value="Difficulty with long-range aim">Difficulty with long-range aim</option>
+              <option value="Custom problem">Custom problem</option>
+            </select>
+          </label>
+        </div>
+        <div id="cout"></div>
+        <div class="btn-row">
+          <button type="button" id="capply" class="btn-accent">Apply Calibration to Profile</button>
+        </div>
+        <h3>Calibration Adjustment History</h3>
+        <div id="chist" class="muted small"></div>
+      </section>
+    </div>
 
-// ---- Engine ----
-function calc(){
- const F={};KEYS.forEach(([k])=>F[k]=[]);
- const add=(ks,label,m)=>{if(m===1)return;(Array.isArray(ks)?ks:ks==='all'?KEYS.map(a=>a[0]):[ks]).forEach(k=>F[k].push([label,m]))};
- const ram=parseFloat($('#ram').value),fps=+st.fps,dpi=+$('#dpi').value,fs=parseFloat($('#fire').value);
- const ramOk=ram>=1&&ram<=32,fireOk=fs>=10&&fs<=100;
- if(ramOk)add('all',ram+' GB RAM',Math.max(.88,Math.min(1.1,.82+.07*Math.log2(ram))));
- add('all',fps+' FPS',{30:.86,60:1,90:1.07,120:1.13}[fps]);
- if(dpi>=200&&dpi<=800)add('all','DPI '+dpi,Math.min(1.15,Math.max(.85,Math.pow(420/dpi,.35))));
- const fg={2:1.08,3:1.04,4:1,5:.97,6:.95}[st.fingers];add(['general','free'],st.fingers+' fingers',fg);
- if(fireOk)add(['red','s2','s4'],'Fire button '+fs+'%',Math.max(.94,Math.min(1.06,Math.pow(50/fs,.2))));
- const pz={Low:1.05,Medium:1,High:.94}[st.prec];add(['red','s2','s4','sniper'],st.prec+' aim precision',pz);
- const M={Balanced:{},'Movement+Accuracy':{general:1.1,red:1.06,s2:.98,s4:.92,sniper:.88,free:1.08},Accuracy:{general:.85,red:.88,s2:.9,s4:.88,sniper:.85,free:.9},Movement:{general:1.2,red:1.15,s2:1.05,s4:.95,sniper:.9,free:1.15}}[st.mode];
- KEYS.forEach(([k])=>add(k,st.mode+' mode',M[k]||1));
- const R={Short:()=>{add('general','Short range',1.06);add('red','Short range',1.04);add('sniper','Short range',.97)},
-  Long:()=>{add('general','Long range',.97);add('s4','Long range',.96);add('sniper','Long range',.93)},Mid:()=>{},All:()=>{}};R[st.range]();
- const W={Deagle:()=>{add('red','Deagle',1.03);add('s2','Deagle',1.02)},M1887:()=>{add(['general','red'],'M1887 (shotgun)',1.08)},M1014:()=>{add(['general','red'],'M1014 (shotgun)',1.08)},
-  Woodpecker:()=>{add(['s2','s4'],'Woodpecker',.97)},AC80:()=>{add(['s4','sniper'],'AC80',.96)},AWM:()=>{add(['s4','sniper'],'AWM',.95)},All:()=>{}};
- st.weapons.forEach(w=>W[w]());
- const P={'Aim goes above':()=>add(['red','s2','s4'],'Aim goes above',.94),'Aim goes below':()=>add(['red','s2','s4'],'Aim goes below',1.06),
-  'Body hits':()=>add(['red','s2','s4'],'Body hits',1.05),'Side misses':()=>add(['s2','s4'],'Side misses',.96),
-  'Drag too slow':()=>add(['general','red','free'],'Drag too slow',1.1),'Drag too fast':()=>add(['general','red','free'],'Drag too fast',.9),
-  'Tracking':()=>{add(['general','free'],'Tracking',1.04);add('s2','Tracking',1.03)},'Scope control':()=>add(['s2','s4','sniper'],'Scope control',.92),'FPS issues':()=>add('general','FPS issues',.97)};
- st.problems.forEach(p=>P[p]());
- if(st.motion){const m=st.motion.mean;if(m<.03)add('general','Video: small camera movement',1.04);else if(m>.12)add('general','Video: large camera movement',.96)}
- KEYS.forEach(([k])=>{(st.calib[k]||[]).forEach(c=>add(k,'Calibration: '+c[0],c[1]))});
- const out={};
- KEYS.forEach(([k])=>{let v=BASE[k];F[k].forEach(a=>v*=a[1]);out[k]={v:Math.max(0,Math.min(200,Math.round(v))),f:F[k]}});
- let conf=45;if(ramOk)conf+=4;if(fireOk)conf+=3;if($('#model').value.trim())conf+=8;if(dpi>=200)conf+=8;if($('#storage').value)conf+=3;if($('#cpu').value.trim())conf+=3;if(st.motion)conf+=7;if(st.hud)conf+=2;
- conf+=Math.min(15,Object.values(st.calib).reduce((a,b)=>a+b.length,0)*3);
- return{vals:out,conf:Math.min(85,conf),meta:{device:[$('#brand').value,$('#model').value].filter(Boolean).join(' ')||'Unnamed device',platform:st.platform,ram:ramOk?ram+' GB RAM':'RAM unknown',fps,mode:st.mode,fingers:st.fingers,fire:fireOk?fs+'%':'unknown',range:st.range,weapons:[...st.weapons].join(', '),cpu:$('#cpu').value.trim()||'unknown',android:$('#android').value.trim()||'unknown',custom:$('#custom').value.trim()}};
-}
-function show(){
- const r=st.cur=calc();$('#res').classList.remove('hidden');
- const m=r.meta;$('#meta').textContent=m.platform+' · '+m.device+' · '+m.ram+' · '+m.fps+' FPS · '+m.mode+' mode · '+m.fingers+' fingers · fire button '+m.fire+' · '+m.range+' range · weapons: '+m.weapons+' · processor: '+m.cpu+' · confidence '+r.conf+'% (inputs only, untested)';
- $('#vals').innerHTML=KEYS.map(([k,n])=>{const o=r.vals[k];return '<div class="val"><span>'+n+'</span><br><b>'+o.v+'</b><div class="bar"><i style="width:'+o.v/2+'%"></i></div><ul>'+(o.f.length?o.f.map(a=>'<li>'+a[0]+': '+(a[1]>1?'+':'')+Math.round((a[1]-1)*100)+'%</li>').join(''):'<li>Base value, no adjustments</li>')+'</ul></div>'}).join('');
- $('#res').scrollIntoView({behavior:'smooth'});
-}
-const text=()=>{const r=st.cur;return 'ALEX SENSI AI — '+r.meta.device+' ('+r.meta.mode+')\n'+KEYS.map(([k,n])=>n+': '+r.vals[k].v).join('\n')};
-$('[data-k=platform]').addEventListener('click',()=>{const ip=st.platform==='iPhone';$('#osl').textContent=ip?'iOS version (optional)':'Android version (optional)';$('#cpu').placeholder=ip?'optional, e.g. A15 Bionic':'optional'});
-$('#gen').onclick=()=>{show();const w=[];const r=parseFloat($('#ram').value),f=parseFloat($('#fire').value);
- if(!(r>=1&&r<=32))w.push('RAM missing or invalid, so RAM was not used.');if(!(f>=10&&f<=100))w.push('Fire button size missing or invalid (use 10-100), so it was not used.');
- msg(w.length?w.join(' '):'Generated. Values are calculated from your inputs, so test them in training.')};
-$('#again').onclick=()=>{show();msg('Recalculated with your current inputs.')};
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());msg('Copied.')}catch{msg('Copy was blocked by the browser. Download instead.')}};
-$('#dl').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text()],{type:'text/plain'}));a.href=u;a.download='alex-sensi.txt';a.click();URL.revokeObjectURL(u);msg('Downloaded.')};
-$('#save').onclick=()=>{try{localStorage.setItem('alexProfile',JSON.stringify({t:Date.now(),device:st.cur.meta.device,mode:st.cur.meta.mode,vals:Object.fromEntries(KEYS.map(([k])=>[k,st.cur.vals[k].v]))}));msg('Profile saved on this device.')}catch{msg('Saving is blocked in this browser.')}};
-$('#cmp').onclick=()=>{let o;try{o=JSON.parse(localStorage.getItem('alexProfile'))}catch{}
- if(!o){$('#cmpBox').innerHTML='';return msg('No saved profile yet. Press Save first.')}
- $('#cmpBox').innerHTML='<table><tr><th>Value</th><th>Saved</th><th>Now</th><th>Change</th></tr>'+KEYS.map(([k,n])=>{const a=o.vals[k],b=st.cur.vals[k].v;return '<tr><td>'+n+'</td><td>'+a+'</td><td>'+b+'</td><td>'+(b-a>0?'+':'')+(b-a)+'</td></tr>'}).join('')+'</table>';msg('Saved profile from '+new Date(o.t).toLocaleString()+' vs current.')};
-$('#reset').onclick=()=>{st.calib={};st.cur=null;$('#res').classList.add('hidden');$('#cmpBox').innerHTML='';msg('')};
-// ---- Calibration: feedback becomes labeled multipliers ----
-const FB={high:[['red','s2','s4'],.95,'aim too high'],low:[['red','s2','s4'],1.05,'aim too low'],body:[['red','s2'],1.04,'body hits'],fast:[['general','red','free'],.92,'drag too fast'],slow:[['general','red','free'],1.08,'drag too slow'],scope:[['s2','s4','sniper'],.92,'scope unstable'],track:[['general','free'],1.04,'tracking problems']};
-$('#fb').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||!st.cur)return;const [ks,m,l]=FB[b.dataset.f];
- ks.forEach(k=>(st.calib[k]=st.calib[k]||[]).push([l,m]));show();msg('Adjusted for "'+l+'". Press Save to keep this profile.')};
+    <!-- PAGE 4: DEVICE INTELLIGENCE LAB -->
+    <div id="device" hidden>
+      <section class="panel">
+        <h2>Device Intelligence &amp; Hardware Estimator</h2>
+        <p class="muted small">Enter or customize your hardware specs below. Saved locally in your browser.</p>
+        <div class="grid">
+          <label>Storage (GB)
+            <input id="storage" class="dev" type="number" value="128" min="8" max="2048">
+          </label>
+          <label>Processor / Chipset
+            <input id="cpu" class="dev" placeholder="e.g., Snapdragon 685 / Helio G99">
+          </label>
+          <label>Screen Resolution
+            <input id="res" class="dev" placeholder="1080x2400">
+          </label>
+          <label>Smallest Width / DPI
+            <input id="dpi" class="dev" type="number" value="392" min="200" max="900">
+          </label>
+          <label>Touch / Pointer Notes
+            <input id="touch" class="dev" placeholder="e.g., Game Turbo Touch Response High">
+          </label>
+        </div>
+        <button type="button" id="detect">Estimate Screen Resolution</button>
+        <div id="dclass" style="margin-top:12px;"></div>
+      </section>
+    </div>
 
-// ---- ALEX Chat (off by default; backend call is ready for later) ----
-const log=$('#log');let last='';
-function bubble(c,t){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
-$('#cclear').onclick=()=>{log.innerHTML='';last='';$('#ccopy').disabled=true;bubble('s',CHAT_ENABLED?'Chat cleared.':'ALEX Chat is switched off for now. The sensitivity generator above works without it.')};
-$('#ccopy').onclick=async()=>{try{await navigator.clipboard.writeText(last)}catch{}};
-async function sendChat(){
- const q=$('#ci').value.trim();if(!q)return;bubble('u',q);$('#ci').value='';const ty=bubble('s','ALEX is typing…');
- try{
-  const ctx=st.cur?{device:st.cur.meta,values:Object.fromEntries(KEYS.map(([k])=>[k,st.cur.vals[k].v]))}:null;
-  const r=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,context:ctx})});
-  if(!r.ok)throw new Error(r.status===404?'Chat backend is not set up.':'Chat server error ('+r.status+').');
-  last=(await r.json()).reply||'';ty.remove();bubble('a',last);$('#ccopy').disabled=false;
- }catch(e){ty.remove();bubble('s',e.message||'Network error. Check your connection.')}
-}
-const setChat=o=>{$('#cbody').classList.toggle('hidden',!o);$('#ctog').setAttribute('aria-expanded',o);if(o)log.scrollTop=log.scrollHeight};
-$('#ctog').onclick=()=>setChat($('#cbody').classList.contains('hidden'));$('#cmin').onclick=()=>{setChat(false);$('#ctog').focus()};
-$('#resetForm').onclick=()=>location.reload();
-['hudDrop','vidDrop'].forEach(id=>{const z=$('#'+id),inp=z.querySelector('input');
- ['dragenter','dragover'].forEach(t=>z.addEventListener(t,e=>{e.preventDefault();z.classList.add('on')}));
- ['dragleave','drop'].forEach(t=>z.addEventListener(t,e=>{e.preventDefault();z.classList.remove('on')}));
- z.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;inp.dispatchEvent(new Event('change'))})});
-if(CHAT_ENABLED){$('#cs').textContent='On';$('#cs').className='ok';$('#ci').disabled=$('#send').disabled=false;$('#ci').placeholder='Ask about your sensi…';$('#send').onclick=sendChat}
-})();
-</script></body></html>
+    <!-- PAGE 5: HUD SCREENSHOT ANALYZER & LOCAL MP4 VIDEO -->
+    <div id="hud" hidden>
+      <section class="panel">
+        <h2>HUD Screenshot &amp; Marker Analyzer</h2>
+        <p class="muted small">Upload PNG, JPG, or JPEG screenshots (max 10 MB each). Place manual markers on controls to evaluate spacing and thumb drag runway.</p>
+        <div class="grid">
+          <label>Upload HUD Screenshots (PNG/JPG/JPEG, max 10MB)
+            <input type="file" id="shots" accept="image/png,image/jpeg" multiple>
+          </label>
+          <label>Active Screenshot
+            <select id="shot" aria-label="Active HUD Screenshot"></select>
+          </label>
+          <label>Select Control to Mark
+            <select id="ctl">
+              <option value="Fire">Fire Button</option>
+              <option value="Joystick">Joystick</option>
+              <option value="Scope">Scope Button</option>
+              <option value="Jump">Jump Button</option>
+              <option value="Crouch">Crouch Button</option>
+              <option value="Prone">Prone Button</option>
+              <option value="Reload">Reload Button</option>
+              <option value="Weapon switch">Weapon Switch</option>
+              <option value="Skill">Active Skill Button</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="clear-marks" class="btn-sm">Clear Markers</button>
+          <button type="button" id="aihud" class="btn-sm">Run HUD Vision / Helper Check</button>
+        </div>
+
+        <div id="stage">
+          <img id="img" alt="Uploaded Free Fire HUD screenshot" hidden>
+          <div id="dots"></div>
+        </div>
+
+        <h3>HUD Observations</h3>
+        <ul id="hud-observations" class="small"></ul>
+
+        <h3>Layout Suggestions</h3>
+        <ul id="hud-suggestions" class="small"></ul>
+
+        <div id="hud-apply-box" hidden>
+          <button type="button" id="apply-hud-suggest" class="btn-accent">Confirm &amp; Apply HUD Calibration (+3 General/Red Dot)</button>
+        </div>
+        <p id="hudai" role="status" class="muted small"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Local Gameplay Video Analyzer (MP4)</h2>
+        <p class="muted small">Processed 100% locally in your browser via HTML5 Canvas frame sampling. Videos are never uploaded to any external server.</p>
+        <label>Select Local MP4 Video (max 200 MB, &le; 5 mins)
+          <input type="file" id="video" accept="video/mp4">
+        </label>
+        <video id="vpreview" controls hidden></video>
+        <div id="vout" role="status" style="margin-top:10px;"></div>
+      </section>
+    </div>
+
+    <!-- PAGE 6: SAVED PROFILES & JSON IMPORT/EXPORT -->
+    <div id="saved" hidden>
+      <section class="panel">
+        <h2>Saved Sensitivity Profiles</h2>
+        <div id="list"></div>
+        <div class="btn-row">
+          <button type="button" id="export">Export All as JSON</button>
+          <button type="button" id="cloud-sync-btn">Cloud Sync Status</button>
+        </div>
+        <label style="margin-top:10px;">Import Profiles from JSON
+          <input type="file" id="import" accept=".json,application/json">
+        </label>
+        <p id="imsg" role="status" class="cyan-text small"></p>
+        <p id="cloud-status" class="muted small"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Compare Two Profiles</h2>
+        <div class="grid">
+          <label>Profile A<select id="a" class="pick" aria-label="First profile"></select></label>
+          <label>Profile B<select id="b" class="pick" aria-label="Second profile"></select></label>
+        </div>
+        <div id="cmp"></div>
+      </section>
+    </div>
+
+    <!-- PAGE 7: EXPANDABLE BACKEND & ANALYTICS ARCHITECTURE -->
+    <div id="admin" hidden>
+      <section class="panel">
+        <h2>System Architecture &amp; Local Telemetry</h2>
+        <p class="tip-box small"><strong>Deployment Notice:</strong> Currently running in static frontend mode (GitHub Pages compatible). All profiles and telemetry counters below reside strictly in local browser storage until you connect a backend database using <code>schema.sql</code> and <code>worker.js</code>.</p>
+        <div class="grid">
+          <div class="intel-card">
+            <span class="muted small">Saved Local Profiles</span><br>
+            <strong id="stat-profiles" class="cyan-text" style="font-size:22px;">0</strong>
+          </div>
+          <div class="intel-card">
+            <span class="muted small">Cataloged Device Presets</span><br>
+            <strong id="stat-devices" class="pink-text" style="font-size:22px;">0</strong>
+          </div>
+          <div class="intel-card">
+            <span class="muted small">Local Generations Run</span><br>
+            <strong id="stat-gens" class="cyan-text" style="font-size:22px;">0</strong>
+          </div>
+          <div class="intel-card">
+            <span class="muted small">Runtime Mode</span><br>
+            <strong id="stat-mode" style="font-size:15px;">Static GitHub Pages</strong>
+          </div>
+        </div>
+        <h3>Expandable Full-Stack Blueprint (<code>schema.sql</code>)</h3>
+        <ul class="small muted">
+          <li><strong>User Accounts &amp; Auth:</strong> <code>users</code> table with role-based access 
